@@ -41,7 +41,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;paddi
 .links{display:flex;gap:26px;font-size:15px;font-weight:500}
 .links a{text-decoration:none}
 .menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--navy)}
-@media(max-width:980px){.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;box-shadow:0 8px 20px rgba(0,0,0,.08)}.links a{padding:14px 24px;border-top:1px solid var(--line)}.links.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}}
+@media(max-width:1180px){.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;box-shadow:0 8px 20px rgba(0,0,0,.08)}.links a{padding:14px 24px;border-top:1px solid var(--line)}.links.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}}
 /* hero */
 .hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;background:var(--navy);overflow:hidden}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
@@ -155,10 +155,66 @@ footer{background:var(--navy2);color:#b7c6d8;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px}
 footer a{color:#fff}
 .dl{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px}
+
+/* === impacto === */
+.brand{align-items:center}
+.brand .mark{width:42px;height:42px;flex:none}
+.brand b{font-size:28px;letter-spacing:.1em}
+.brand span{line-height:1.2;font-size:12px}
+.hero{min-height:100vh;min-height:100svh;align-items:center}
+.reel{position:absolute;inset:0;overflow:hidden;background:var(--navy2)}
+.reel img{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;opacity:0;animation:kb 36s linear infinite;will-change:transform,opacity}
+.reel img:nth-child(1){animation-delay:0s;opacity:1}
+.reel img:nth-child(2){animation-delay:6s;transform-origin:20% 30%}
+.reel img:nth-child(3){animation-delay:12s;transform-origin:80% 60%}
+.reel img:nth-child(4){animation-delay:18s;transform-origin:30% 70%}
+.reel img:nth-child(5){animation-delay:24s;transform-origin:70% 20%}
+.reel img:nth-child(6){animation-delay:30s;transform-origin:50% 80%}
+@keyframes kb{0%{opacity:0;transform:scale(1.02) translate(0,0)}4%{opacity:1}17%{opacity:1}22%{opacity:0;transform:scale(1.2) translate(-2%,-1.5%)}100%{opacity:0;transform:scale(1.2) translate(-2%,-1.5%)}}
+.hero::after{display:none}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,40,77,.92) 0%,rgba(19,40,77,.7) 45%,rgba(19,40,77,.25) 100%),linear-gradient(180deg,rgba(19,40,77,0) 60%,rgba(19,40,77,.9) 100%)}
+.hero .wrap{padding-top:110px;padding-bottom:110px}
+.lockup{display:flex;align-items:center;gap:clamp(16px,2.5vw,32px);margin-bottom:34px;animation:up 1s ease-out both}
+.lockup .mark{width:clamp(88px,11vw,150px);height:auto;flex:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+.word{font-family:Montserrat;font-weight:800;color:#fff;font-size:clamp(76px,13vw,176px);line-height:.85;letter-spacing:.06em;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.stripe.big{height:10px;margin:14px 0 12px;border-radius:5px;overflow:hidden;width:100%}
+.stripe.big span{transform-origin:left;animation:grow .9s ease-out both}
+.stripe.big span:nth-child(2){animation-delay:.08s}.stripe.big span:nth-child(3){animation-delay:.16s}.stripe.big span:nth-child(4){animation-delay:.24s}.stripe.big span:nth-child(5){animation-delay:.32s}.stripe.big span:nth-child(6){animation-delay:.4s}.stripe.big span:nth-child(7){animation-delay:.48s}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tag{font-family:Montserrat;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#9fe0fb;font-size:clamp(13px,1.4vw,18px)}
+.hero h1{font-size:clamp(30px,3.8vw,52px);max-width:820px;animation:up 1s .25s ease-out both}
+.hero p.sub{animation:up 1s .4s ease-out both}
+.hero .ctas{animation:up 1s .55s ease-out both}
+.pillars{animation:up 1s .7s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.caps{position:absolute;right:24px;bottom:28px;z-index:1;color:#fff;font-size:13px;letter-spacing:.06em;height:20px;width:340px;text-align:right}
+.caps span{position:absolute;right:0;opacity:0;animation:cap 36s linear infinite}
+.caps span:nth-child(2){animation-delay:6s}.caps span:nth-child(3){animation-delay:12s}.caps span:nth-child(4){animation-delay:18s}.caps span:nth-child(5){animation-delay:24s}.caps span:nth-child(6){animation-delay:30s}
+.caps span::before{content:"";display:inline-block;width:26px;height:2px;background:var(--cyan);vertical-align:middle;margin-right:10px}
+@keyframes cap{0%{opacity:0}4%{opacity:1}16%{opacity:1}19%{opacity:0}100%{opacity:0}}
+.scroll{position:absolute;left:50%;bottom:24px;z-index:1;width:30px;height:48px;border:2px solid rgba(255,255,255,.7);border-radius:16px;transform:translateX(-50%)}
+.scroll span{position:absolute;left:50%;top:9px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.8s ease-in-out infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+@media(max-width:700px){.caps,.scroll{display:none}.hero .wrap{padding-top:60px;padding-bottom:60px}}
+.kpi .n{font-size:clamp(32px,3.2vw,44px)}
+.band{position:relative;color:#fff;text-align:center;padding:120px 0;overflow:hidden;background:var(--navy)}
+.band-img{position:absolute;inset:0;background:url(silos_tren.jpg) center/cover fixed;opacity:.45}
+@supports (-webkit-touch-callout:none){.band-img{background-attachment:scroll}}
+.band .wrap{position:relative}
+.band .mark{width:84px;height:84px;margin:0 auto 22px}
+.band p{font-family:Montserrat;font-size:clamp(26px,3.4vw,44px);line-height:1.2;margin:0 0 30px;font-weight:600}
+.band b{color:#9fe0fb}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.card{transition:transform .25s ease,box-shadow .25s ease,opacity .8s ease}
+.card.in:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(29,58,110,.16)}
+@media (prefers-reduced-motion:reduce){.reel img{animation:none!important;opacity:0}.reel img:first-child{opacity:1}.caps{display:none}.lockup,.hero h1,.hero p.sub,.hero .ctas,.pillars,.stripe.big span,.scroll span{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="lc"><rect x="4" y="4" width="92" height="92" rx="24"/></clipPath>
+<symbol id="logo" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="24" fill="#1D3A6E"/><g clip-path="url(#lc)"><circle cx="50" cy="58" r="21" fill="#F29100"/><circle cx="50" cy="58" r="15" fill="#FFCC00"/><path d="M0 58 Q50 52 100 58 V100 H0Z" fill="#1D3A6E"/><path d="M0 60 Q50 54 100 60 L100 69 Q50 62 0 69Z" fill="#7AB929"/><path d="M0 73 Q50 66 100 73 L100 81 Q50 74 0 81Z" fill="#009FE3"/><path d="M0 85 Q50 78 100 85 L100 100 L0 100Z" fill="#E6007E"/></g></symbol>
 <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
@@ -180,7 +236,7 @@ footer a{color:#fff}
 <header>
   <div class="stripe" aria-hidden="true"><span style="background:#E52421"></span><span style="background:#E6007E"></span><span style="background:#F29100"></span><span style="background:#FFCC00"></span><span style="background:#7AB929"></span><span style="background:#009FE3"></span><span style="background:#1D3A6E"></span></div>
   <nav aria-label="Principal">
-    <a class="brand" href="#inicio"><b>MELO</b><span>Sur de Córdoba · Inversiones</span></a>
+    <a class="brand" href="#inicio" aria-label="Melo, inicio"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><b>MELO</b><span>Sur de Córdoba<br>Inversiones</span></a>
     <div class="links" id="links">
       <a href="#por-que">Por qué Melo</a>
       <a href="#servicios">Servicios</a>
@@ -197,9 +253,24 @@ footer a{color:#fff}
 
 <main>
 <section class="hero" id="inicio">
-  <img src="bulevar.jpg" title="Foto: Jmmuguerza / Wikimedia Commons, CC BY-SA 4.0" alt="Bulevar arbolado en el centro de Melo">
+  <div class="reel" aria-hidden="false">
+    <img src="bulevar.jpg" alt="Bulevar arbolado en el centro de Melo" title="Foto: Jmmuguerza / Wikimedia Commons, CC BY-SA 4.0" fetchpriority="high">
+    <img src="municipalidad.jpg" alt="Municipalidad de Melo" title="Foto: Jmmuguerza / Wikimedia Commons, CC BY-SA 4.0" loading="lazy">
+    <img src="silos_tren.jpg" alt="Plantas de acopio y vagones tolva en la región" title="Foto: Jmmuguerza / Wikimedia Commons, CC BY-SA 4.0" loading="lazy">
+    <img src="avenida.jpg" alt="Bulevar de acceso al centro" title="Foto: Jmmuguerza / Wikimedia Commons, CC BY-SA 4.0" loading="lazy">
+    <img src="iglesia.jpg" alt="Plaza e iglesia de Melo" title="Foto: Jmmuguerza / Wikimedia Commons, CC BY-SA 4.0" loading="lazy">
+    <img src="estacion_parque.jpg" alt="Predio ferroviario de Melo" title="Foto: Jmmuguerza / Wikimedia Commons, CC BY-SA 4.0" loading="lazy">
+  </div>
+  <div class="veil" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="k">Oportunidades de inversión · Departamento Pte. Roque Sáenz Peña</p>
+    <div class="lockup">
+      <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Logo de Melo"><use href="#logo"/></svg>
+      <div>
+        <div class="word">MELO</div>
+        <div class="stripe big" aria-hidden="true"><span style="background:#E52421"></span><span style="background:#E6007E"></span><span style="background:#F29100"></span><span style="background:#FFCC00"></span><span style="background:#7AB929"></span><span style="background:#009FE3"></span><span style="background:#fff"></span></div>
+        <div class="tag">Sur de Córdoba · Argentina</div>
+      </div>
+    </div>
     <h1>Producí en el corazón agroganadero del sur de Córdoba</h1>
     <p class="sub">Servicios resueltos, materia prima en la puerta y la promoción industrial más amplia de la provincia, a 28 km de la Ruta Nacional 7 y del tren de cargas.</p>
     <div class="ctas">
@@ -212,28 +283,30 @@ footer a{color:#fff}
       <a href="#servicios" data-tab="log" style="border-top-color:#F29100"><b>Logística</b>RP 4, a 28 km de la RN 7 y del tren San Martín.</a>
     </div>
   </div>
+  <div class="caps" aria-hidden="true"><span>Bulevar arbolado en el centro de Melo</span><span>Municipalidad de Melo</span><span>Plantas de acopio y vagones tolva en la región</span><span>Bulevar de acceso al centro</span><span>Plaza e iglesia de Melo</span><span>Predio ferroviario de Melo</span></div>
+  <a class="scroll" href="#por-que" aria-label="Bajar a la siguiente sección"><span></span></a>
 </section>
 
 <section class="kpis" aria-label="Melo en cifras">
   <div class="wrap">
     <div class="kpi"><div class="n">Zona Sur</div><div class="l">Beneficios incrementales de promoción provincial</div></div>
-    <div class="kpi" style="border-color:#E6007E"><div class="n">15 años</div><div class="l">De exenciones posibles en parque industrial (Ley 11.160)</div></div>
-    <div class="kpi" style="border-color:#F29100"><div class="n">≈28 km</div><div class="l">Por RP 4 a Laboulaye, la RN 7 y el tren de cargas</div></div>
-    <div class="kpi" style="border-color:#7AB929"><div class="n">100%</div><div class="l">De hogares con agua tratada y electricidad, según el municipio</div></div>
-    <div class="kpi" style="border-color:#FFCC00"><div class="n">37.700</div><div class="l">Habitantes en el departamento (Censo 2022)</div></div>
+    <div class="kpi" style="border-color:#E6007E"><div class="n"><span data-count="15">15</span> años</div><div class="l">De exenciones posibles en parque industrial (Ley 11.160)</div></div>
+    <div class="kpi" style="border-color:#F29100"><div class="n">≈<span data-count="28">28</span> km</div><div class="l">Por RP 4 a Laboulaye, la RN 7 y el tren de cargas</div></div>
+    <div class="kpi" style="border-color:#7AB929"><div class="n"><span data-count="100">100</span>%</div><div class="l">De hogares con agua tratada y electricidad, según el municipio</div></div>
+    <div class="kpi" style="border-color:#FFCC00"><div class="n"><span data-count="37700" data-sep="1">37.700</span></div><div class="l">Habitantes en el departamento (Censo 2022)</div></div>
   </div>
 </section>
 
 <section class="sec" id="por-que">
   <div class="wrap">
     <p class="eyebrow">Por qué Melo</p>
-    <h2 class="h2">Pueblo para producir, ciudad al lado</h2>
+    <h2 class="h2 rv">Pueblo para producir, ciudad al lado</h2>
     <p class="lead">Melo es una localidad de 1.155 habitantes sobre la Ruta Provincial 4. Ofrece tierra, materia prima y calidad de vida de pueblo, con la infraestructura de Laboulaye, la cabecera regional, a 25 minutos.</p>
     <div class="grid g4">
-      <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-land"/></svg><h3>Materia prima en origen</h3><p>Soja, maíz, trigo, leche y carne. El acopio de granos crece y la lechería tiene peso regional.</p></div>
-      <div class="card" style="border-top-color:#E6007E"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg><h3>Incentivos de Zona Sur</h3><p>Hasta 100% de Ingresos Brutos, Sellos e Inmobiliario por 10 a 15 años, con beneficios extra por la zona.</p></div>
-      <div class="card" style="border-top-color:#F29100"><svg class="ic" aria-hidden="true"><use href="#i-road"/></svg><h3>Conectado al país</h3><p>RP 4 hasta Laboulaye y la RN 7, el corredor bioceánico Buenos Aires–Mendoza–Chile, con tren de cargas.</p></div>
-      <div class="card" style="border-top-color:#7AB929"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><h3>Servicios resueltos</h3><p>Agua por ósmosis inversa, electricidad e internet de la cooperativa, gasoducto troncal y planta reductora.</p></div>
+      <div class="card rv"><svg class="ic" aria-hidden="true"><use href="#i-land"/></svg><h3>Materia prima en origen</h3><p>Soja, maíz, trigo, leche y carne. El acopio de granos crece y la lechería tiene peso regional.</p></div>
+      <div class="card rv" style="border-top-color:#E6007E"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg><h3>Incentivos de Zona Sur</h3><p>Hasta 100% de Ingresos Brutos, Sellos e Inmobiliario por 10 a 15 años, con beneficios extra por la zona.</p></div>
+      <div class="card rv" style="border-top-color:#F29100"><svg class="ic" aria-hidden="true"><use href="#i-road"/></svg><h3>Conectado al país</h3><p>RP 4 hasta Laboulaye y la RN 7, el corredor bioceánico Buenos Aires–Mendoza–Chile, con tren de cargas.</p></div>
+      <div class="card rv" style="border-top-color:#7AB929"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><h3>Servicios resueltos</h3><p>Agua por ósmosis inversa, electricidad e internet de la cooperativa, gasoducto troncal y planta reductora.</p></div>
     </div>
   </div>
 </section>
@@ -241,7 +314,7 @@ footer a{color:#fff}
 <section class="sec alt" id="servicios">
   <div class="wrap">
     <p class="eyebrow">Servicios para quien se radica</p>
-    <h2 class="h2">Todo lo que tu empresa necesita para operar</h2>
+    <h2 class="h2 rv">Todo lo que tu empresa necesita para operar</h2>
     <p class="lead">Elegí tu tipo de empresa y mirá qué servicios encontrás: en Melo, en Laboulaye a 28 km o a través de programas de la provincia.</p>
     <div class="tabs" role="tablist" aria-label="Tipo de empresa">
       <button class="tab" role="tab" id="t-ind" aria-controls="p-ind" aria-selected="true" data-k="ind"><svg width="20" height="20" aria-hidden="true"><use href="#i-fact"/></svg>Industria</button>
@@ -312,7 +385,7 @@ footer a{color:#fff}
     <div><img class="map" src="mapa_local.png" alt="Mapa de Melo, Laboulaye, la Ruta Nacional 7 y la Ruta Provincial 4" loading="lazy"></div>
     <div>
       <p class="eyebrow">Ubicación estratégica</p>
-      <h2 class="h2">En el centro de la Argentina que produce</h2>
+      <h2 class="h2 rv">En el centro de la Argentina que produce</h2>
       <p style="color:var(--muted)">Junto al límite con Buenos Aires, Melo está a medio camino entre el AMBA, los puertos del Gran Rosario y Cuyo.</p>
       <div class="dist">
         <div><span>Laboulaye · RN 7 · tren · hospital</span><strong>≈28 km</strong></div>
@@ -329,7 +402,7 @@ footer a{color:#fff}
 <section class="sec alt" id="incentivos">
   <div class="wrap">
     <p class="eyebrow">Incentivos</p>
-    <h2 class="h2">Melo está en la Zona Sur de promoción</h2>
+    <h2 class="h2 rv">Melo está en la Zona Sur de promoción</h2>
     <p class="lead">La Ley 11.062 incluye al departamento Presidente Roque Sáenz Peña en la Zona Sur. La Ley 11.160, vigente del 1/1/2027 al 31/12/2036, exime hasta el 100% de Ingresos Brutos, Sellos e Inmobiliario y suma beneficios incrementales para esta zona.</p>
     <div class="bars">
       <div class="bar"><span>Radicación fuera de parque</span><div class="track"><div class="fill" style="width:66%;background:var(--blue)">10 años de exenciones</div></div></div>
@@ -337,10 +410,10 @@ footer a{color:#fff}
       <div class="bar"><span>Pyme en parque: asignación por empleo</span><div class="track"><div class="fill" style="width:34%;min-width:230px;background:var(--mag)">2 años · 1 SMVM por empleo</div></div></div>
     </div>
     <div class="grid g4" style="margin-top:44px">
-      <div class="card"><h3 style="margin-top:0">Régimen simplificado</h3><p>Industrias que facturan hasta $4.500 millones al año e invierten al menos el 1,20% de su base de IIBB.</p></div>
-      <div class="card" style="border-top-color:#E6007E"><h3 style="margin-top:0">Régimen general</h3><p>Empresas de cualquier tamaño, con inversión mínima según tamaño o monto del proyecto.</p></div>
-      <div class="card" style="border-top-color:#F29100"><h3 style="margin-top:0">Industria 4.0</h3><p>Pymes con proyectos de IA, big data, fabricación aditiva o productos innovadores.</p></div>
-      <div class="card" style="border-top-color:#7AB929"><h3 style="margin-top:0">Parque industrial municipal</h3><p>Melo impulsa su parque para implementos agrícolas, lácteos y bienes de producción.</p></div>
+      <div class="card rv"><h3 style="margin-top:0">Régimen simplificado</h3><p>Industrias que facturan hasta $4.500 millones al año e invierten al menos el 1,20% de su base de IIBB.</p></div>
+      <div class="card rv" style="border-top-color:#E6007E"><h3 style="margin-top:0">Régimen general</h3><p>Empresas de cualquier tamaño, con inversión mínima según tamaño o monto del proyecto.</p></div>
+      <div class="card rv" style="border-top-color:#F29100"><h3 style="margin-top:0">Industria 4.0</h3><p>Pymes con proyectos de IA, big data, fabricación aditiva o productos innovadores.</p></div>
+      <div class="card rv" style="border-top-color:#7AB929"><h3 style="margin-top:0">Parque industrial municipal</h3><p>Melo impulsa su parque para implementos agrícolas, lácteos y bienes de producción.</p></div>
     </div>
   </div>
 </section>
@@ -348,10 +421,10 @@ footer a{color:#fff}
 <section class="sec" id="foda">
   <div class="wrap">
     <p class="eyebrow">Análisis estratégico</p>
-    <h2 class="h2">FODA de Melo como destino de inversión</h2>
+    <h2 class="h2 rv">FODA de Melo como destino de inversión</h2>
     <p class="lead">Las fortalezas y oportunidades definen la propuesta. Las debilidades y amenazas son acotadas y tienen una respuesta concreta.</p>
     <div class="foda">
-      <div class="fq fF"><h3><span class="L">F</span>Fortalezas</h3><ul>
+      <div class="rv fq fF"><h3><span class="L">F</span>Fortalezas</h3><ul>
         <li>Corazón agroganadero: granos, leche y carne en origen.</li>
         <li>Zona Sur: beneficios incrementales de la Ley 11.160.</li>
         <li>A ≈28 km de Laboulaye: RN 7, tren de cargas, hospital y parque industrial.</li>
@@ -361,7 +434,7 @@ footer a{color:#fff}
         <li>Municipio que planifica, con parque industrial en desarrollo.</li>
         <li>Tierra accesible, sin congestión y baja desocupación.</li>
       </ul></div>
-      <div class="fq fO"><h3><span class="L">O</span>Oportunidades</h3><ul>
+      <div class="rv fq fO"><h3><span class="L">O</span>Oportunidades</h3><ul>
         <li>Ley 11.160 desde 2027: hasta 15 años de exenciones.</li>
         <li>Agregar valor en origen: balanceados, lácteos, harinas, biogás.</li>
         <li>Gas de Vaca Muerta por la reversión del Gasoducto Norte.</li>
@@ -371,12 +444,12 @@ footer a{color:#fff}
         <li>Proveedores del agro: maquinaria, servicios y logística de cosecha.</li>
         <li>Radicación de familias con el loteo municipal del acceso.</li>
       </ul></div>
-      <div class="fq fD"><h3><span class="L">D</span>Debilidades a gestionar</h3><ul>
+      <div class="rv fq fD"><h3><span class="L">D</span>Debilidades a gestionar</h3><ul>
         <li>Escala chica. <span class="mit">Respuesta:</span> mercado laboral compartido con Laboulaye.</li>
         <li>Ramal ferroviario local inactivo. <span class="mit">Respuesta:</span> carga en Laboulaye.</li>
         <li>Cloacas y gas domiciliario en ejecución. <span class="mit">Respuesta:</span> confirmar avance con el municipio.</li>
       </ul></div>
-      <div class="fq fA"><h3><span class="L">A</span>Amenazas a mitigar</h3><ul>
+      <div class="rv fq fA"><h3><span class="L">A</span>Amenazas a mitigar</h3><ul>
         <li>Riesgo hídrico regional. <span class="mit">Respuesta:</span> lotes en cota segura y drenaje.</li>
         <li>Volatilidad macro. <span class="mit">Respuesta:</span> incentivos de largo plazo y financiamiento.</li>
         <li>Competencia de otras localidades. <span class="mit">Respuesta:</span> paquete municipal propio.</li>
@@ -388,21 +461,21 @@ footer a{color:#fff}
 <section class="sec alt" id="oportunidades">
   <div class="wrap">
     <p class="eyebrow">Oportunidades de inversión</p>
-    <h2 class="h2">Qué se puede hacer en Melo</h2>
+    <h2 class="h2 rv">Qué se puede hacer en Melo</h2>
     <div class="grid g3" style="margin-top:36px">
-      <div class="card"><h3 style="margin-top:0">Acopio y acondicionamiento de granos</h3><p>Secado, almacenaje y clasificación en el centro de la zona productiva.</p></div>
-      <div class="card" style="border-top-color:#E6007E"><h3 style="margin-top:0">Industria láctea</h3><p>Usinas, quesería o concentración de leche para la cuenca local y regional.</p></div>
-      <div class="card" style="border-top-color:#F29100"><h3 style="margin-top:0">Balanceados y nutrición animal</h3><p>Alimento para tambos, feedlots y producción porcina, con maíz y soja en origen.</p></div>
-      <div class="card" style="border-top-color:#7AB929"><h3 style="margin-top:0">Bioenergía y biogás</h3><p>Biogás con efluentes de tambos y feedlots; energía solar para autoconsumo.</p></div>
-      <div class="card" style="border-top-color:#1D3A6E"><h3 style="margin-top:0">Implementos y servicios al agro</h3><p>Talleres metalmecánicos, repuestos y servicios de maquinaria agrícola.</p></div>
-      <div class="card" style="border-top-color:#E52421"><h3 style="margin-top:0">Logística de cosecha</h3><p>Playas de camiones, depósitos y transferencia hacia la RN 7 y el tren.</p></div>
+      <div class="card rv"><h3 style="margin-top:0">Acopio y acondicionamiento de granos</h3><p>Secado, almacenaje y clasificación en el centro de la zona productiva.</p></div>
+      <div class="card rv" style="border-top-color:#E6007E"><h3 style="margin-top:0">Industria láctea</h3><p>Usinas, quesería o concentración de leche para la cuenca local y regional.</p></div>
+      <div class="card rv" style="border-top-color:#F29100"><h3 style="margin-top:0">Balanceados y nutrición animal</h3><p>Alimento para tambos, feedlots y producción porcina, con maíz y soja en origen.</p></div>
+      <div class="card rv" style="border-top-color:#7AB929"><h3 style="margin-top:0">Bioenergía y biogás</h3><p>Biogás con efluentes de tambos y feedlots; energía solar para autoconsumo.</p></div>
+      <div class="card rv" style="border-top-color:#1D3A6E"><h3 style="margin-top:0">Implementos y servicios al agro</h3><p>Talleres metalmecánicos, repuestos y servicios de maquinaria agrícola.</p></div>
+      <div class="card rv" style="border-top-color:#E52421"><h3 style="margin-top:0">Logística de cosecha</h3><p>Playas de camiones, depósitos y transferencia hacia la RN 7 y el tren.</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec" style="background:var(--navy);color:#fff" aria-labelledby="gal-t">
   <div class="wrap">
-    <h2 class="h2" id="gal-t" style="color:#fff;margin-bottom:32px">Conocé Melo</h2>
+    <h2 class="h2 rv" id="gal-t" style="color:#fff;margin-bottom:32px">Conocé Melo</h2>
     <div class="gal">
       <figure><img src="municipalidad.jpg" title="Foto: Jmmuguerza / Wikimedia Commons, CC BY-SA 4.0" alt="Edificio de la Municipalidad de Melo" loading="lazy"><figcaption>Municipalidad de Melo</figcaption></figure>
       <figure><img src="avenida.jpg" title="Foto: Jmmuguerza / Wikimedia Commons, CC BY-SA 4.0" alt="Bulevar de acceso al centro de Melo" loading="lazy"><figcaption>Bulevar de acceso al centro</figcaption></figure>
@@ -417,21 +490,26 @@ footer a{color:#fff}
 <section class="sec" aria-labelledby="pasos-t">
   <div class="wrap">
     <p class="eyebrow">Cómo avanzamos</p>
-    <h2 class="h2" id="pasos-t">De la oportunidad a la radicación</h2>
+    <h2 class="h2 rv" id="pasos-t">De la oportunidad a la radicación</h2>
     <div class="grid g4" style="margin-top:36px">
-      <div class="step"><div class="num" style="background:#009FE3">1</div><h3>Relevamiento de suelo</h3><p>Parque municipal, cruce de la RP 4 y predio ferroviario: costo, servicios, cota y accesos.</p></div>
-      <div class="step"><div class="num" style="background:#F29100">2</div><h3>Paquete de incentivos</h3><p>Leyes 11.160 y 11.062 más los incentivos municipales.</p></div>
-      <div class="step"><div class="num" style="background:#7AB929">3</div><h3>Modelo económico-financiero</h3><p>VAN, TIR y payback del proyecto, con y sin beneficios.</p></div>
-      <div class="step"><div class="num" style="background:#FFCC00">4</div><h3>Estructura y financiamiento</h3><p>Bancos, mercado de capitales, SGR y la red Kreston Global.</p></div>
+      <div class="step rv"><div class="num" style="background:#009FE3">1</div><h3>Relevamiento de suelo</h3><p>Parque municipal, cruce de la RP 4 y predio ferroviario: costo, servicios, cota y accesos.</p></div>
+      <div class="step rv"><div class="num" style="background:#F29100">2</div><h3>Paquete de incentivos</h3><p>Leyes 11.160 y 11.062 más los incentivos municipales.</p></div>
+      <div class="step rv"><div class="num" style="background:#7AB929">3</div><h3>Modelo económico-financiero</h3><p>VAN, TIR y payback del proyecto, con y sin beneficios.</p></div>
+      <div class="step rv"><div class="num" style="background:#FFCC00">4</div><h3>Estructura y financiamiento</h3><p>Bancos, mercado de capitales, SGR y la red Kreston Global.</p></div>
     </div>
     <div class="dl"><a class="btn btn-p" href="melo-oportunidades-de-inversion.pdf" download>Descargar el informe completo (PDF)</a><span style="color:var(--muted);font-size:15px">13 páginas con mapas, matriz de servicios, incentivos y FODA.</span></div>
   </div>
 </section>
 
+<section class="band" aria-label="Llamado a invertir">
+  <div class="band-img" aria-hidden="true"></div>
+  <div class="wrap rv"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><p>Tierra, agua, energía y rutas.<br><b>Melo tiene lugar para tu empresa.</b></p><a class="btn btn-p" href="#contacto">Hablemos de tu proyecto</a></div>
+</section>
+
 <section class="sec contact" id="contacto">
   <div class="wrap">
     <p class="eyebrow" style="color:#ff9fd0">Contacto</p>
-    <h2 class="h2">Invertí en Melo</h2>
+    <h2 class="h2 rv">Invertí en Melo</h2>
     <p class="lead">Contanos tu proyecto y te respondemos con una primera evaluación de suelo, servicios e incentivos.</p>
     <div class="split" style="align-items:flex-start">
       <form class="form" id="form" action="https://formsubmit.co/gabrielraed@castilloyasociados.com.ar" method="POST" novalidate>
@@ -469,13 +547,20 @@ footer a{color:#fff}
 <footer>
   <div class="stripe" aria-hidden="true"><span style="background:#E52421"></span><span style="background:#E6007E"></span><span style="background:#F29100"></span><span style="background:#FFCC00"></span><span style="background:#7AB929"></span><span style="background:#009FE3"></span><span style="background:#1D3A6E"></span></div>
   <div class="wrap">
-    <span>© 2026 Castillo y Asociados – Kreston Córdoba · Miembro de la red Kreston Global</span>
+    <span style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><use href="#logo"/></svg><span><b style="color:#fff;font-family:Montserrat;letter-spacing:.08em">MELO</b> · © 2026 Castillo y Asociados – Kreston Córdoba · Miembro de la red Kreston Global</span></span>
     <span style="max-width:620px">Sitio informativo elaborado por el estudio; no es una publicación oficial del Gobierno de Córdoba ni de la Municipalidad de Melo. Datos públicos a diciembre de 2026, a confirmar con el municipio.</span>
   </div>
 </footer>
 
 <script>
 (function(){
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}else rv.forEach(function(el){el.classList.add('in')});
+  var red=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cs=document.querySelectorAll('[data-count]');
+  function fmt(n,sep){return sep?Math.round(n).toLocaleString('es-AR'):Math.round(n)}
+  if(!red&&'IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,to=+el.dataset.count,sep=el.dataset.sep,t0=null;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);el.textContent=fmt(to*(1-Math.pow(1-p,3)),sep);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})},{threshold:.5});cs.forEach(function(c){co.observe(c)})}
+
   var btn=document.getElementById('menuBtn'),links=document.getElementById('links');
   btn.addEventListener('click',function(){var o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
   links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
