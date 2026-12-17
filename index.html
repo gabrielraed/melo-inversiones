@@ -41,7 +41,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;paddi
 .links{display:flex;gap:26px;font-size:15px;font-weight:500}
 .links a{text-decoration:none}
 .menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--navy)}
-@media(max-width:1180px){.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;box-shadow:0 8px 20px rgba(0,0,0,.08)}.links a{padding:14px 24px;border-top:1px solid var(--line)}.links.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}}
+@media(max-width:1240px){.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;box-shadow:0 8px 20px rgba(0,0,0,.08)}.links a{padding:14px 24px;border-top:1px solid var(--line)}.links.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}}
 /* hero */
 .hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;background:var(--navy);overflow:hidden}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
@@ -157,6 +157,7 @@ footer a{color:#fff}
 .dl{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px}
 
 /* === impacto === */
+.brand{flex:none}.links{gap:20px}.links a{white-space:nowrap}.nav-cta{white-space:nowrap;flex:none}
 .brand{align-items:center}
 .brand .mark{width:42px;height:42px;flex:none}
 .brand b{font-size:28px;letter-spacing:.1em}
@@ -209,6 +210,24 @@ footer a{color:#fff}
 .card{transition:transform .25s ease,box-shadow .25s ease,opacity .8s ease}
 .card.in:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(29,58,110,.16)}
 @media (prefers-reduced-motion:reduce){.reel img{animation:none!important;opacity:0}.reel img:first-child{opacity:1}.caps{display:none}.lockup,.hero h1,.hero p.sub,.hero .ctas,.pillars,.stripe.big span,.scroll span{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
+
+.hero .intend{display:inline-flex;flex-direction:column;gap:2px;margin-top:18px;padding:10px 18px;border-left:6px solid #E6007E;background:rgba(255,255,255,.12);border-radius:6px;backdrop-filter:blur(4px)}
+.hero .intend span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9fe0fb;font-weight:600}
+.hero .intend b{font-family:Montserrat;font-size:clamp(20px,2.2vw,28px);color:#fff;font-weight:800}
+.gest{background:linear-gradient(135deg,#13284d 0%,#1D3A6E 60%,#0077B6 100%);color:#fff;padding:96px 0}
+.gest-in{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.gest-in>*{flex:1 1 420px;min-width:0}
+.gest-img{margin:0;position:relative}
+.gest-img img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.gest-img figcaption{position:absolute;left:18px;bottom:18px;background:#C8006D;color:#fff;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px}
+.gest-lead{font-size:19px;color:#d6e2ef;margin:0 0 24px}
+.gest-badge{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 18px;margin-bottom:20px}
+.gest-badge b{font-family:Montserrat;font-size:30px;color:#FFCC00;white-space:nowrap}
+.gest-badge span{font-size:15px;color:#e8f0f8}
+.gest-list{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.gest-list li{padding-left:26px;position:relative;font-size:15px}
+.gest-list li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:4px;background:#7AB929}
+@media(max-width:600px){.gest-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -239,6 +258,7 @@ footer a{color:#fff}
     <a class="brand" href="#inicio" aria-label="Melo, inicio"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><b>MELO</b><span>Sur de Córdoba<br>Inversiones</span></a>
     <div class="links" id="links">
       <a href="#por-que">Por qué Melo</a>
+      <a href="#intendencia">Intendencia</a>
       <a href="#servicios">Servicios</a>
       <a href="#ubicacion">Ubicación</a>
       <a href="#incentivos">Incentivos</a>
@@ -269,6 +289,7 @@ footer a{color:#fff}
         <div class="word">MELO</div>
         <div class="stripe big" aria-hidden="true"><span style="background:#E52421"></span><span style="background:#E6007E"></span><span style="background:#F29100"></span><span style="background:#FFCC00"></span><span style="background:#7AB929"></span><span style="background:#009FE3"></span><span style="background:#fff"></span></div>
         <div class="tag">Sur de Córdoba · Argentina</div>
+        <div class="intend"><span>Municipalidad de Melo</span><b>Intendenta Carolina Ayraudo</b></div>
       </div>
     </div>
     <h1>Producí en el corazón agroganadero del sur de Córdoba</h1>
@@ -307,6 +328,25 @@ footer a{color:#fff}
       <div class="card rv" style="border-top-color:#E6007E"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg><h3>Incentivos de Zona Sur</h3><p>Hasta 100% de Ingresos Brutos, Sellos e Inmobiliario por 10 a 15 años, con beneficios extra por la zona.</p></div>
       <div class="card rv" style="border-top-color:#F29100"><svg class="ic" aria-hidden="true"><use href="#i-road"/></svg><h3>Conectado al país</h3><p>RP 4 hasta Laboulaye y la RN 7, el corredor bioceánico Buenos Aires–Mendoza–Chile, con tren de cargas.</p></div>
       <div class="card rv" style="border-top-color:#7AB929"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><h3>Servicios resueltos</h3><p>Agua por ósmosis inversa, electricidad e internet de la cooperativa, gasoducto troncal y planta reductora.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gest" id="intendencia" aria-labelledby="int-t">
+  <div class="wrap gest-in">
+    <figure class="gest-img rv"><img src="municipalidad.jpg" alt="Edificio de la Municipalidad de Melo" title="Foto: Jmmuguerza / Wikimedia Commons, CC BY-SA 4.0" loading="lazy"><figcaption>Municipalidad de Melo</figcaption></figure>
+    <div class="rv">
+      <p class="eyebrow" style="color:#ff9fd0">Gestión municipal</p>
+      <h2 class="h2" id="int-t" style="color:#fff">Intendencia<br><span style="color:#9fe0fb">Carolina Ayraudo</span></h2>
+      <p class="gest-lead">Una gestión que planifica el desarrollo productivo de Melo y acompaña a cada empresa que decide radicarse, en articulación con la Provincia de Córdoba.</p>
+      <div class="gest-badge"><b>Top 3</b><span>entre los intendentes con mejor imagen de la provincia de Córdoba (septiembre de 2025)</span></div>
+      <ul class="gest-list">
+        <li>Parque industrial municipal en desarrollo</li>
+        <li>Zona productiva sobre la Ruta Provincial 4</li>
+        <li>Agua tratada y servicios con cobertura total</li>
+        <li>Acompañamiento en la gestión de incentivos</li>
+      </ul>
+      <a class="btn btn-p" href="#contacto">Coordinar una reunión con el municipio</a>
     </div>
   </div>
 </section>
@@ -547,7 +587,7 @@ footer a{color:#fff}
 <footer>
   <div class="stripe" aria-hidden="true"><span style="background:#E52421"></span><span style="background:#E6007E"></span><span style="background:#F29100"></span><span style="background:#FFCC00"></span><span style="background:#7AB929"></span><span style="background:#009FE3"></span><span style="background:#1D3A6E"></span></div>
   <div class="wrap">
-    <span style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><use href="#logo"/></svg><span><b style="color:#fff;font-family:Montserrat;letter-spacing:.08em">MELO</b> · © 2026 Castillo y Asociados – Kreston Córdoba · Miembro de la red Kreston Global</span></span>
+    <span style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><use href="#logo"/></svg><span><b style="color:#fff;font-family:Montserrat;letter-spacing:.08em">MELO</b> · Intendencia Carolina Ayraudo · © 2026 Castillo y Asociados – Kreston Córdoba · Miembro de la red Kreston Global</span></span>
     <span style="max-width:620px">Sitio informativo elaborado por el estudio; no es una publicación oficial del Gobierno de Córdoba ni de la Municipalidad de Melo. Datos públicos a diciembre de 2026, a confirmar con el municipio.</span>
   </div>
 </footer>
